@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PedidoFácil - Pedidos por WhatsApp</title>
+<title>PedidoFácil</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f3f5f7;
@@ -40,13 +44,28 @@ button {
   background: #176b50;
   color: white;
   border: 0;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: 7px;
   cursor: pointer;
+  margin-top: 5px;
 }
 
 button:disabled {
   opacity: 0.5;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+label {
+  font-weight: bold;
 }
 
 .controles {
@@ -58,21 +77,6 @@ button:disabled {
 
 .controles button {
   min-width: 38px;
-}
-
-input, select {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 8px 0 14px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-label {
-  font-weight: bold;
 }
 
 .total {
@@ -89,9 +93,32 @@ label {
   margin-top: 12px;
 }
 
+.boton-secundario {
+  background: #555;
+}
+
+.boton-eliminar {
+  background: #bd3434;
+}
+
+.boton-admin {
+  background: #333;
+  width: 100%;
+  margin-top: 25px;
+}
+
 .aviso {
   color: #666;
   font-size: 13px;
+}
+
+.oculto {
+  display: none;
+}
+
+.producto-admin {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
 }
 
 </style>
@@ -100,71 +127,272 @@ label {
 <body>
 
 <header>
-  <h1>PEDIDOFÁCIL</h1>
+  <h1 id="nombreTienda">PEDIDOFÁCIL</h1>
   <p>Realiza tu pedido fácilmente por WhatsApp.</p>
 </header>
 
 <main>
 
-  <h2>Catálogo de productos</h2>
-  <div id="catalogo"></div>
+  <!-- SECCIÓN DE LA TIENDA -->
 
-  <h2>Tu pedido</h2>
-  <div class="seccion" id="pedido">
-    Todavía no agregaste productos.
-  </div>
+  <section id="tienda">
 
-  <h2>Datos del cliente</h2>
+    <h2>Catálogo de productos</h2>
+    <div id="catalogo"></div>
 
-  <div class="seccion">
-
-    <label for="nombre">Nombre:</label>
-    <input id="nombre" type="text" placeholder="Tu nombre">
-
-    <label for="telefono">Tu teléfono:</label>
-    <input id="telefono" type="tel" placeholder="Tu número de contacto">
-
-    <label for="modalidad">¿Cómo deseas recibir tu pedido?</label>
-    <select id="modalidad" onchange="actualizarDireccion()">
-      <option value="Delivery">Delivery</option>
-      <option value="Recojo en tienda">Recojo en tienda</option>
-    </select>
-
-    <div id="campoDireccion">
-      <label for="direccion">Dirección de entrega:</label>
-      <input id="direccion" type="text"
-        placeholder="Escribe tu dirección">
+    <h2>Tu pedido</h2>
+    <div class="seccion" id="pedido">
+      Todavía no agregaste productos.
     </div>
 
-    <button class="boton-whatsapp" onclick="enviarWhatsApp()">
-      Enviar pedido por WhatsApp
+    <h2>Datos del cliente</h2>
+
+    <div class="seccion">
+
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" placeholder="Tu nombre">
+
+      <label for="telefono">Tu teléfono:</label>
+      <input id="telefono" type="tel" placeholder="Tu número de contacto">
+
+      <label for="modalidad">¿Cómo deseas recibir tu pedido?</label>
+
+      <select id="modalidad" onchange="actualizarDireccion()">
+        <option value="Delivery">Delivery</option>
+        <option value="Recojo en tienda">Recojo en tienda</option>
+      </select>
+
+      <div id="campoDireccion">
+        <label for="direccion">Dirección de entrega:</label>
+        <input id="direccion" type="text"
+          placeholder="Escribe tu dirección">
+      </div>
+
+      <button class="boton-whatsapp" onclick="enviarWhatsApp()">
+        Enviar pedido por WhatsApp
+      </button>
+
+      <p class="aviso">
+        WhatsApp se abrirá con el resumen de tu pedido.
+      </p>
+
+    </div>
+
+    <button class="boton-admin" onclick="mostrarAcceso()">
+      Administración del negocio
     </button>
 
-    <p class="aviso">
-      Al continuar, se abrirá WhatsApp con el resumen de tu pedido.
-    </p>
+  </section>
 
-  </div>
+  <!-- ACCESO ADMINISTRATIVO -->
+
+  <section id="acceso" class="oculto">
+
+    <h2>Acceso del propietario</h2>
+
+    <div class="seccion">
+
+      <label for="contrasena">Contraseña:</label>
+      <input id="contrasena" type="password"
+        placeholder="Introduce tu contraseña">
+
+      <button onclick="iniciarSesion()">
+        Entrar al panel
+      </button>
+
+      <button class="boton-secundario" onclick="volverTienda()">
+        Volver a la tienda
+      </button>
+
+      <p class="aviso">
+        Esta contraseña es provisional para la demostración.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- PANEL ADMINISTRATIVO -->
+
+  <section id="panel" class="oculto">
+
+    <h2>Panel administrativo</h2>
+
+    <div class="seccion">
+
+      <h3>Datos del negocio</h3>
+
+      <label for="configNombre">Nombre del negocio:</label>
+      <input id="configNombre" type="text">
+
+      <label for="configWhatsApp">WhatsApp del negocio:</label>
+      <input id="configWhatsApp" type="tel"
+        placeholder="51987654321">
+
+      <button onclick="guardarNegocio()">
+        Guardar configuración
+      </button>
+
+    </div>
+
+    <div class="seccion">
+
+      <h3>Agregar producto</h3>
+
+      <label for="productoNombre">Nombre del producto:</label>
+      <input id="productoNombre" type="text"
+        placeholder="Ejemplo: Hamburguesa">
+
+      <label for="productoPrecio">Precio (S/):</label>
+      <input id="productoPrecio" type="number"
+        min="0.01" step="0.01" placeholder="Ejemplo: 12.50">
+
+      <button onclick="agregarProducto()">
+        Agregar producto
+      </button>
+
+    </div>
+
+    <div class="seccion">
+
+      <h3>Productos registrados</h3>
+      <div id="listaAdmin"></div>
+
+    </div>
+
+    <button class="boton-secundario" onclick="cerrarSesion()">
+      Cerrar sesión
+    </button>
+
+    <button class="boton-admin" onclick="volverTienda()">
+      Volver a la tienda
+    </button>
+
+  </section>
 
 </main>
 
 <script>
 
-// Número del negocio.
-// Escribe el código de país y el número, sin + ni espacios.
-// Ejemplo de formato para Perú: 51987654321
+// ==================================
+// 1. CONFIGURACIÓN INICIAL
+// ==================================
 
-const numeroWhatsApp = "51959350677";
+// Cambia esta contraseña provisional.
+const contrasenaAdmin = "cambia1234";
 
-const productos = [
+// Datos iniciales del negocio.
+const configuracionInicial = {
+  nombre: "MINIMARKET EXPRESS",
+
+  // Conserva aquí tu número real.
+  whatsapp: "51959350677"
+};
+
+// Productos iniciales.
+const productosIniciales = [
   {nombre: "Arroz 1 kg", precio: 4.50},
   {nombre: "Leche 1 L", precio: 5.00},
   {nombre: "Azúcar 1 kg", precio: 4.00},
   {nombre: "Aceite 1 L", precio: 9.50}
 ];
 
-// Cada producto tendrá su propia cantidad.
+// ==================================
+// 2. CARGAR DATOS GUARDADOS
+// ==================================
+
+function cargarDatos(clave, valorInicial) {
+
+  try {
+    const guardado = localStorage.getItem(clave);
+
+    if (guardado) {
+      return JSON.parse(guardado);
+    }
+
+  } catch (error) {
+    console.error("Error al cargar datos:", error);
+  }
+
+  return valorInicial;
+}
+
+let negocio = cargarDatos(
+  "pedidoFacilNegocio",
+  configuracionInicial
+);
+
+let productos = cargarDatos(
+  "pedidoFacilProductos",
+  productosIniciales
+);
+
 let carrito = [];
+
+let sesionActiva = false;
+
+// ==================================
+// 3. GUARDAR INFORMACIÓN
+// ==================================
+
+function guardarDatos() {
+
+  try {
+
+    localStorage.setItem(
+      "pedidoFacilNegocio",
+      JSON.stringify(negocio)
+    );
+
+    localStorage.setItem(
+      "pedidoFacilProductos",
+      JSON.stringify(productos)
+    );
+
+    return true;
+
+  } catch (error) {
+
+    alert("No se pudieron guardar los cambios.");
+
+    console.error(error);
+
+    return false;
+  }
+}
+
+// Evitar insertar código HTML desde nombres
+// de productos o datos escritos por usuarios.
+function escaparHTML(texto) {
+
+  return String(texto).replace(/[&<>"']/g, caracter => {
+
+    const equivalencias = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+
+    return equivalencias[caracter];
+
+  });
+
+}
+
+// ==================================
+// 4. MOSTRAR LA TIENDA
+// ==================================
+
+function mostrarNegocio() {
+
+  document.getElementById("nombreTienda").textContent =
+    negocio.nombre;
+
+  document.title = negocio.nombre + " - PedidoFácil";
+
+}
 
 function mostrarProductos() {
 
@@ -172,22 +400,37 @@ function mostrarProductos() {
 
   catalogo.innerHTML = "";
 
+  if (productos.length === 0) {
+
+    catalogo.textContent =
+      "Todavía no hay productos disponibles.";
+
+    return;
+  }
+
   productos.forEach((producto, indice) => {
 
     catalogo.innerHTML += `
       <div class="producto">
-        <strong>${producto.nombre}</strong>
+
+        <strong>${escaparHTML(producto.nombre)}</strong>
+
         <p>S/ ${producto.precio.toFixed(2)}</p>
 
         <button onclick="agregar(${indice})">
           Agregar al pedido
         </button>
+
       </div>
     `;
 
   });
 
 }
+
+// ==================================
+// 5. ADMINISTRAR EL CARRITO
+// ==================================
 
 function agregar(indice) {
 
@@ -196,12 +439,16 @@ function agregar(indice) {
   );
 
   if (existente) {
+
     existente.cantidad++;
+
   } else {
+
     carrito.push({
       indice: indice,
       cantidad: 1
     });
+
   }
 
   mostrarPedido();
@@ -219,9 +466,11 @@ function cambiarCantidad(indice, cambio) {
   item.cantidad += cambio;
 
   if (item.cantidad <= 0) {
+
     carrito = carrito.filter(
       producto => producto.indice !== indice
     );
+
   }
 
   mostrarPedido();
@@ -233,7 +482,10 @@ function mostrarPedido() {
   const pedido = document.getElementById("pedido");
 
   if (carrito.length === 0) {
-    pedido.innerHTML = "Todavía no agregaste productos.";
+
+    pedido.textContent =
+      "Todavía no agregaste productos.";
+
     return;
   }
 
@@ -244,13 +496,16 @@ function mostrarPedido() {
 
     const producto = productos[item.indice];
 
+    if (!producto) return;
+
     const subtotal = producto.precio * item.cantidad;
 
     total += subtotal;
 
     detalle += `
       <div class="producto">
-        <strong>${producto.nombre}</strong>
+
+        <strong>${escaparHTML(producto.nombre)}</strong>
 
         <p>
           ${item.cantidad} x S/ ${producto.precio.toFixed(2)}
@@ -261,6 +516,7 @@ function mostrarPedido() {
         </strong>
 
         <div class="controles">
+
           <button onclick="cambiarCantidad(${item.indice}, -1)">
             -
           </button>
@@ -270,7 +526,9 @@ function mostrarPedido() {
           <button onclick="cambiarCantidad(${item.indice}, 1)">
             +
           </button>
+
         </div>
+
       </div>
     `;
 
@@ -284,60 +542,79 @@ function mostrarPedido() {
 
 }
 
+// ==================================
+// 6. ENVIAR PEDIDO POR WHATSAPP
+// ==================================
+
 function actualizarDireccion() {
 
-  const modalidad = document.getElementById("modalidad").value;
+  const modalidad =
+    document.getElementById("modalidad").value;
 
-  const campo = document.getElementById("campoDireccion");
+  const campo =
+    document.getElementById("campoDireccion");
 
-  if (modalidad === "Delivery") {
-    campo.style.display = "block";
-  } else {
-    campo.style.display = "none";
-  }
+  campo.style.display =
+    modalidad === "Delivery" ? "block" : "none";
 
 }
 
 function enviarWhatsApp() {
 
   if (carrito.length === 0) {
+
     alert("Primero agrega productos a tu pedido.");
+
     return;
   }
 
-  const nombre = document.getElementById("nombre").value.trim();
+  const nombre =
+    document.getElementById("nombre").value.trim();
 
-  const telefono = document.getElementById("telefono").value.trim();
+  const telefono =
+    document.getElementById("telefono").value.trim();
 
-  const modalidad = document.getElementById("modalidad").value;
+  const modalidad =
+    document.getElementById("modalidad").value;
 
-  const direccion = document.getElementById("direccion").value.trim();
+  const direccion =
+    document.getElementById("direccion").value.trim();
 
   if (!nombre || !telefono) {
+
     alert("Completa tu nombre y teléfono.");
+
     return;
   }
 
   if (modalidad === "Delivery" && !direccion) {
+
     alert("Escribe tu dirección de entrega.");
+
     return;
   }
 
-  if (!/^51\d{9}$/.test(numeroWhatsApp)) {
-    alert("Configura primero el número de WhatsApp del negocio en el código.");
+  if (!/^51\d{9}$/.test(negocio.whatsapp)) {
+
+    alert("Configura un número peruano válido en la administración.");
+
     return;
   }
 
   let total = 0;
 
-  let mensaje = "¡Hola! Quiero realizar este pedido:\n\n";
+  let mensaje =
+    "¡Hola! Quiero realizar un pedido en " +
+    negocio.nombre + ":\n\n";
 
   mensaje += "Nombre: " + nombre + "\n";
   mensaje += "Teléfono: " + telefono + "\n";
   mensaje += "Modalidad: " + modalidad + "\n";
 
   if (modalidad === "Delivery") {
+
     mensaje += "Dirección: " + direccion + "\n";
+
   }
 
   mensaje += "\nPRODUCTOS:\n";
@@ -346,7 +623,10 @@ function enviarWhatsApp() {
 
     const producto = productos[item.indice];
 
-    const subtotal = producto.precio * item.cantidad;
+    if (!producto) return;
+
+    const subtotal =
+      producto.precio * item.cantidad;
 
     total += subtotal;
 
@@ -359,8 +639,9 @@ function enviarWhatsApp() {
 
   mensaje += "\nTOTAL: S/ " + total.toFixed(2);
 
-  const url = "https://wa.me/" +
-    numeroWhatsApp +
+  const url =
+    "https://wa.me/" +
+    negocio.whatsapp +
     "?text=" +
     encodeURIComponent(mensaje);
 
@@ -368,8 +649,317 @@ function enviarWhatsApp() {
 
 }
 
-// Mostrar catálogo al abrir la página.
+// ==================================
+// 7. ACCESO ADMINISTRATIVO
+// ==================================
+
+function mostrarAcceso() {
+
+  document.getElementById("tienda").classList.add("oculto");
+
+  document.getElementById("acceso").classList.remove("oculto");
+
+}
+
+function iniciarSesion() {
+
+  const contrasena =
+    document.getElementById("contrasena").value;
+
+  if (contrasena !== contrasenaAdmin) {
+
+    alert("Contraseña incorrecta.");
+
+    return;
+  }
+
+  sesionActiva = true;
+
+  document.getElementById("acceso").classList.add("oculto");
+
+  document.getElementById("panel").classList.remove("oculto");
+
+  document.getElementById("contrasena").value = "";
+
+  cargarPanel();
+
+}
+
+function cerrarSesion() {
+
+  sesionActiva = false;
+
+  document.getElementById("panel").classList.add("oculto");
+
+  document.getElementById("tienda").classList.remove("oculto");
+
+}
+
+function volverTienda() {
+
+  document.getElementById("acceso").classList.add("oculto");
+
+  document.getElementById("panel").classList.add("oculto");
+
+  document.getElementById("tienda").classList.remove("oculto");
+
+  sesionActiva = false;
+
+}
+
+// ==================================
+// 8. CONFIGURACIÓN DEL NEGOCIO
+// ==================================
+
+function cargarPanel() {
+
+  document.getElementById("configNombre").value =
+    negocio.nombre;
+
+  document.getElementById("configWhatsApp").value =
+    negocio.whatsapp;
+
+  mostrarListaAdmin();
+
+}
+
+function guardarNegocio() {
+
+  if (!sesionActiva) return;
+
+  const nombre =
+    document.getElementById("configNombre").value.trim();
+
+  const whatsapp =
+    document.getElementById("configWhatsApp").value.trim();
+
+  if (!nombre) {
+
+    alert("Escribe el nombre del negocio.");
+
+    return;
+  }
+
+  if (!/^51\d{9}$/.test(whatsapp)) {
+
+    alert("Introduce un WhatsApp peruano válido: 51 seguido de 9 dígitos.");
+
+    return;
+  }
+
+  negocio.nombre = nombre;
+
+  negocio.whatsapp = whatsapp;
+
+  if (guardarDatos()) {
+
+    mostrarNegocio();
+
+    alert("Configuración guardada correctamente.");
+
+  }
+
+}
+
+// ==================================
+// 9. ADMINISTRAR PRODUCTOS
+// ==================================
+
+function agregarProducto() {
+
+  if (!sesionActiva) return;
+
+  const nombre =
+    document.getElementById("productoNombre").value.trim();
+
+  const precio =
+    Number(document.getElementById("productoPrecio").value);
+
+  if (!nombre || !Number.isFinite(precio) || precio <= 0) {
+
+    alert("Introduce un nombre y un precio válido.");
+
+    return;
+  }
+
+  productos.push({
+    nombre: nombre,
+    precio: precio
+  });
+
+  if (!guardarDatos()) {
+
+    productos.pop();
+
+    return;
+  }
+
+  document.getElementById("productoNombre").value = "";
+
+  document.getElementById("productoPrecio").value = "";
+
+  mostrarProductos();
+
+  mostrarListaAdmin();
+
+  mostrarPedido();
+
+  alert("Producto agregado correctamente.");
+
+}
+
+function editarProducto(indice) {
+
+  if (!sesionActiva) return;
+
+  const producto = productos[indice];
+
+  const nuevoNombre = prompt(
+    "Nuevo nombre del producto:",
+    producto.nombre
+  );
+
+  if (nuevoNombre === null) return;
+
+  const nombre = nuevoNombre.trim();
+
+  if (!nombre) {
+
+    alert("El nombre no puede estar vacío.");
+
+    return;
+  }
+
+  const nuevoPrecio = prompt(
+    "Nuevo precio:",
+    producto.precio
+  );
+
+  if (nuevoPrecio === null) return;
+
+  const precio = Number(nuevoPrecio);
+
+  if (!Number.isFinite(precio) || precio <= 0) {
+
+    alert("Introduce un precio válido.");
+
+    return;
+  }
+
+  const anterior = {...producto};
+
+  producto.nombre = nombre;
+
+  producto.precio = precio;
+
+  if (!guardarDatos()) {
+
+    productos[indice] = anterior;
+
+    return;
+  }
+
+  mostrarProductos();
+
+  mostrarListaAdmin();
+
+  mostrarPedido();
+
+}
+
+function eliminarProducto(indice) {
+
+  if (!sesionActiva) return;
+
+  const confirmar = confirm(
+    "¿Seguro que deseas eliminar este producto?"
+  );
+
+  if (!confirmar) return;
+
+  const eliminado = productos.splice(indice, 1)[0];
+
+  const carritoAnterior = [...carrito];
+
+  // Ajustar los índices del carrito.
+  carrito = carrito
+    .filter(item => item.indice !== indice)
+    .map(item => ({
+      ...item,
+      indice: item.indice > indice
+        ? item.indice - 1
+        : item.indice
+    }));
+
+  if (!guardarDatos()) {
+
+    productos.splice(indice, 0, eliminado);
+
+    carrito = carritoAnterior;
+
+    return;
+  }
+
+  mostrarProductos();
+
+  mostrarListaAdmin();
+
+  mostrarPedido();
+
+}
+
+// ==================================
+// 10. MOSTRAR LISTA ADMINISTRATIVA
+// ==================================
+
+function mostrarListaAdmin() {
+
+  const lista =
+    document.getElementById("listaAdmin");
+
+  lista.innerHTML = "";
+
+  if (productos.length === 0) {
+
+    lista.textContent = "No hay productos registrados.";
+
+    return;
+  }
+
+  productos.forEach((producto, indice) => {
+
+    lista.innerHTML += `
+      <div class="producto-admin">
+
+        <strong>${escaparHTML(producto.nombre)}</strong>
+
+        <p>S/ ${producto.precio.toFixed(2)}</p>
+
+        <button onclick="editarProducto(${indice})">
+          Editar
+        </button>
+
+        <button class="boton-eliminar"
+          onclick="eliminarProducto(${indice})">
+          Eliminar
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+// ==================================
+// 11. INICIAR APLICACIÓN
+// ==================================
+
+mostrarNegocio();
+
 mostrarProductos();
+
+actualizarDireccion();
 
 </script>
 
