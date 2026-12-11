@@ -584,6 +584,33 @@ input:focus, select:focus {
 // 1. CONFIGURACIÓN INICIAL
 // ==================================
 
+// ===== FUNCIONES DE VENTANA PERSONALIZADA =====
+
+function abrirModal(titulo, contenido, acciones) {
+  document.getElementById("modalTitulo").textContent = titulo;
+  document.getElementById("modalContenido").innerHTML = contenido;
+  document.getElementById("modalAcciones").innerHTML = acciones;
+
+  document.getElementById("modalPersonalizado")
+    .classList.remove("modal-oculto");
+}
+
+function cerrarModal() {
+  document.getElementById("modalPersonalizado")
+    .classList.add("modal-oculto");
+}
+
+function mostrarNotificacion(mensaje) {
+  const notificacion = document.getElementById("notificacion");
+
+  notificacion.textContent = mensaje;
+  notificacion.classList.add("visible");
+
+  setTimeout(function() {
+    notificacion.classList.remove("visible");
+  }, 2500);
+}
+
 // Cambia esta contraseña provisional.
 const contrasenaAdmin = "cambia1234";
 
