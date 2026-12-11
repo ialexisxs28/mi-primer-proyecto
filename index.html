@@ -1121,5 +1121,28 @@ actualizarDireccion();
 
 </script>
 
+<!-- VENTANA PERSONALIZADA -->
+<div id="modalPersonalizado" class="modal-oculto">
+  <div class="modal-contenido">
+    <div class="modal-encabezado">
+      <h2 id="modalTitulo">Agregar producto</h2>
+      <button type="button" class="modal-cerrar" onclick="cerrarModal()">×</button>
+    </div>
+
+    <div id="modalContenido">
+      <!-- Aquí aparecerán los campos del formulario -->
+    </div>
+
+    <div class="modal-acciones" id="modalAcciones">
+      <button type="button" class="boton-cancelar" onclick="cerrarModal()">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICACIONES -->
+<div id="notificacion" class="notificacion"></div>
+
 </body>
 </html>
