@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PedidoFácil - Tu tienda online</title>
+
+<style>
+:root {
+  --fondo: #F4F5F7;
+  --oscuro: #202938;
+  --azul: #5579B8;
+  --dorado: #E5AE56;
+  --blanco: #FFFFFF;
+  --texto: #303846;
+  --gris: #8993A2;
+  --borde: #E5E8ED;
+  --verde: #218B68;
+  --rojo: #D9534F;
+  --sombra: 0 8px 25px rgba(32,41,56,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+header {
+  background: var(--oscuro);
+  color: white;
+  padding: 22px 18px;
+}
+
+.encabezado {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--dorado);
+}
+
+#nombreNegocio {
+  font-size: 13px;
+  color: #D9E0EA;
+  margin-top: 5px;
+}
+
+.boton-carrito {
+  background: var(--azul);
+  color: white;
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 15px 45px;
+}
+
+.presentacion {
+  background: linear-gradient(135deg, #202938, #405A83);
+  color: white;
+  border-radius: 22px;
+  padding: 25px 21px;
+  margin-bottom: 25px;
+  box-shadow: var(--sombra);
+}
+
+.presentacion h1 {
+  margin: 0 0 9px;
+  font-size: 25px;
+}
+
+.presentacion p {
+  margin: 0;
+  color: #DCE5F2;
+  line-height: 1.5;
+}
+
+.seccion-titulo {
+  font-size: 20px;
+  margin: 25px 0 15px;
+  color: var(--oscuro);
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.producto {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: var(--sombra);
+  animation: aparecer .35s ease;
+}
+
+.producto h3 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.producto p {
+  color: var(--gris);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.precio {
+  color: var(--azul);
+  font-size: 19px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.boton-principal {
+  background: var(--azul);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: bold;
+  transition: transform .2s, background .2s;
+}
+
+.boton-principal:active {
+  transform: scale(.96);
+}
+
+.boton-secundario {
+  background: #E9EEF6;
+  color: var(--oscuro);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: bold;
+}
+
+.caja {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 18px;
+  box-shadow: var(--sombra);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--borde);
+  border-radius: 11px;
+  margin: 7px 0 13px;
+  background: white;
+  color: var(--texto);
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--oscuro);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.58);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 1000;
+  animation: aparecer .2s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  animation: subir .25s ease;
+}
+
+.modal h2 {
+  color: var(--oscuro);
+  margin-top: 0;
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-acciones button {
+  flex: 1;
+}
+
+.notificacion {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--oscuro);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  z-index: 2000;
+  box-shadow: var(--sombra);
+}
+
+.notificacion.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .presentacion h1 {
+    font-size: 22px;
+  }
+
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="encabezado">
+    <div>
+      <div class="logo">Pedido<span>Fácil</span></div>
+      <div id="nombreNegocio">Tu tienda, más fácil</div>
+    </div>
+    <button class="boton-carrito" onclick="mostrarPedido()">
+      🛒 Carrito (<span id="cantidadCarrito">0</span>)
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="presentacion">
+    <h1>¡Bienvenido!</h1>
+    <p>Encuentra tus productos favoritos y realiza tu pedido fácilmente.</p>
+  </section>
+
+  <h2 class="seccion-titulo">Nuestros productos</h2>
+  <div id="productos" class="productos"></div>
+
+  <section id="seccionPedido" class="caja oculto">
+    <h2>Tu pedido</h2>
+    <div id="listaCarrito"></div>
+    <h3 id="totalPedido">Total: S/ 0.00</h3>
+
+    <label>Tu nombre</label>
+    <input id="clienteNombre" placeholder="Escribe tu nombre">
+
+    <label>Modalidad de entrega</label>
+    <select id="modalidad" onchange="actualizarDireccion()">
+      <option value="Delivery">Delivery</option>
+      <option value="Recojo">Recojo en tienda</option>
+    </select>
+
+    <div id="campoDireccion">
+      <label>Dirección de entrega</label>
+      <input id="direccion" placeholder="Ingresa tu dirección">
+    </div>
+
+    <button class="boton-principal" onclick="enviarWhatsApp()">
+      Enviar pedido por WhatsApp
+    </button>
+    <button class="boton-secundario" onclick="cerrarPedido()">
+      Seguir comprando
+    </button>
+  </section>
+
+  <section id="accesoAdmin" class="caja oculto">
+    <h2>Acceso administrativo</h2>
+    <label>Contraseña</label>
+    <input id="claveAdmin" type="password" placeholder="Ingresa tu contraseña">
+    <button class="boton-principal" onclick="iniciarSesion()">Ingresar</button>
+    <button class="boton-secundario" onclick="volverTienda()">Cancelar</button>
+  </section>
+
+  <section id="panelAdmin" class="oculto">
+    <h2 class="seccion-titulo">Panel administrativo</h2>
+    <div class="caja">
+      <h3>Datos del negocio</h3>
+      <label>Nombre del negocio</label>
+      <input id="adminNombre" placeholder="Nombre de tu negocio">
+      <label>WhatsApp (con código de país)</label>
+      <input id="adminWhatsApp" placeholder="Ejemplo: 51987654321">
+      <button class="boton-principal" onclick="guardarNegocio()">Guardar datos</button>
+    </div>
+
+    <div class="caja">
+      <h3>Productos</h3>
+      <button class="boton-principal" onclick="abrirFormularioProducto()">
+        + Agregar producto
+      </button>
+      <div id="listaAdmin"></div>
+    </div>
+
+    <button class="boton-secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    <button class="boton-secundario" onclick="volverTienda()">Ver tienda</button>
+  </section>
+
+  <p style="text-align:center;margin-top:35px;color:#8993A2;font-size:12px">
+    PedidoFácil · Pedidos sencillos para todos
+  </p>
+
+  <button class="boton-secundario" onclick="mostrarAcceso()">
+    Administración
+  </button>
+</main>
+
+<div id="modalPersonalizado" class="modal-fondo oculto">
+  <div class="modal">
+    <h2 id="modalTitulo">Formulario</h2>
+    <div id="modalContenido"></div>
+    <div id="modalAcciones" class="modal-acciones"></div>
+  </div>
+</div>
+
+<div id="notificacion" class="notificacion"></div>
+
+<script>
+let productos = [];
+let carrito = [];
+let negocio = {
+  nombre: "Mi negocio",
+  whatsapp: "51900000000"
+};
+
+function cargarDatos() {
+  try {
+    productos = JSON.parse(localStorage.getItem("pf_productos")) || [];
+    negocio = JSON.parse(localStorage.getItem("pf_negocio")) || negocio;
+  } catch (error) {
+    productos = [];
+    negocio = { nombre: "Mi negocio", whatsapp: "51900000000" };
+  }
+
+  mostrarNegocio();
+  mostrarProductos();
+  actualizarCarrito();
+}
+
+function guardarDatos() {
+  try {
+    localStorage.setItem("pf_productos", JSON.stringify(productos));
+    localStorage.setItem("pf_negocio", JSON.stringify(negocio));
+    return true;
+  } catch (error) {
+    mostrarNotificacion("No se pudieron guardar los datos.");
+    return false;
+  }
+}
+
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, letra => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[letra]);
+}
+
+function mostrarNegocio() {
+  document.getElementById("nombreNegocio").textContent = negocio.nombre;
+}
+
+function mostrarProductos() {
+  const contenedor = document.getElementById("productos");
+
+  if (!productos.length) {
+    contenedor.innerHTML = `
+      <div class="caja">
+        <p>Aún no hay productos disponibles.</p>
+      </div>`;
+    return;
+  }
+
+  contenedor.innerHTML = productos
+    .filter(p => p.disponible !== false)
+    .map(p => `
+      <article class="producto">
+        <div style="font-size:35px;text-align:center">🛍️</div>
+        <h3>${escaparHTML(p.nombre)}</h3>
+        <p>${escaparHTML(p.descripcion || "Producto disponible")}</p>
+        <div class="precio">S/ ${Number(p.precio).toFixed(2)}</div>
+        <button class="boton-principal"
+          onclick="agregar(${Number(p.id)})">
+          Agregar al carrito
+        </button>
+      </article>
+    `).join("");
+}
+
+function agregar(id) {
+  const producto = productos.find(p => Number(p.id) === Number(id));
+  if (!producto || producto.disponible === false) return;
+
+  const existente = carrito.find(p => Number(p.id) === Number(id));
+
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    carrito.push({ ...producto, cantidad: 1 });
+  }
+
+  actualizarCarrito();
+  mostrarNotificacion("Producto agregado al carrito");
+}
+
+function cambiarCantidad(id, cambio) {
+  const producto = carrito.find(p => Number(p.id) === Number(id));
+  if (!producto) return;
+
+  producto.cantidad += cambio;
+
+  if (producto.cantidad <= 0) {
+    carrito = carrito.filter(p => Number(p.id) !== Number(id));
+  }
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  const cantidad = carrito.reduce((suma, p) => suma + p.cantidad, 0);
+  document.getElementById("cantidadCarrito").textContent = cantidad;
+
+  const lista = document.getElementById("listaCarrito");
+
+  if (lista) {
+    if (!carrito.length) {
+      lista.innerHTML = "<p>Tu carrito está vacío.</p>";
+    } else {
+      lista.innerHTML = carrito.map(p => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--borde);padding:12px 0">
+          <div>
+            <strong>${escaparHTML(p.nombre)}</strong>
+            <div style="color:var(--gris);font-size:13px">
+              S/ ${Number(p.precio).toFixed(2)} cada uno
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px">
+            <button class="boton-secundario"
+              onclick="cambiarCantidad(${Number(p.id)},-1)">−</button>
+            <strong>${p.cantidad}</strong>
+            <button class="boton-secundario"
+              onclick="cambiarCantidad(${Number(p.id)},1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  const total = carrito.reduce(
+    (suma, p) => suma + Number(p.precio) * p.cantidad, 0
+  );
+
+  document.getElementById("totalPedido").textContent =
+    "Total: S/ " + total.toFixed(2);
+}
+
+function mostrarPedido() {
+  document.getElementById("seccionPedido").classList.remove("oculto");
+  document.getElementById("seccionPedido").scrollIntoView({
+    behavior: "smooth"
+  });
+  actualizarCarrito();
+}
+
+function cerrarPedido() {
+  document.getElementById("seccionPedido").classList.add("oculto");
+}
+
+function actualizarDireccion() {
+  const modalidad = document.getElementById("modalidad").value;
+  document.getElementById("campoDireccion").classList.toggle(
+    "oculto", modalidad === "Recojo"
+  );
+}
+
+function enviarWhatsApp() {
+  if (!carrito.length) {
+    mostrarNotificacion("Agrega productos antes de enviar.");
+    return;
+  }
+
+  const nombre = document.getElementById("clienteNombre").value.trim();
+  const modalidad = document.getElementById("modalidad").value;
+  const direccion = document.getElementById("direccion").value.trim();
+
+  if (!nombre) {
+    mostrarNotificacion("Escribe tu nombre.");
+    return;
+  }
+
+  if (modalidad === "Delivery" && !direccion) {
+    mostrarNotificacion("Escribe tu dirección.");
+    return;
+  }
+
+  const total = carrito.reduce(
+    (suma, p) => suma + Number(p.precio) * p.cantidad, 0
+  );
+
+  let mensaje = `Hola, quiero realizar este pedido:\n\n`;
+  mensaje += `Cliente: ${nombre}\n`;
+  mensaje += `Entrega: ${modalidad}\n`;
+
+  if (modalidad === "Delivery") {
+    mensaje += `Dirección: ${direccion}\n`;
+  }
+
+  mensaje += "\nProductos:\n";
+
+  carrito.forEach(p => {
+    mensaje += `- ${p.nombre} x${p.cantidad}: S/ ${(Number(p.precio) * p.cantidad).toFixed(2)}\n`;
+  });
+
+  mensaje += `\nTOTAL: S/ ${total.toFixed(2)}`;
+
+  const telefono = String(negocio.whatsapp).replace(/\D/g, "");
+
+  if (!telefono) {
+    mostrarNotificacion("Configura el WhatsApp del negocio.");
+    return;
+  }
+
+  window.open(
+    "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje),
+    "_blank"
+  );
+}
+
+const CLAVE_ADMIN = "cambia1234";
+
+function mostrarAcceso() {
+  document.getElementById("accesoAdmin").classList.remove("oculto");
+  document.getElementById("accesoAdmin").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function iniciarSesion() {
+  const clave = document.getElementById("claveAdmin").value;
+
+  if (clave !== CLAVE_ADMIN) {
+    mostrarNotificacion("Contraseña incorrecta");
+    return;
+  }
+
+  document.getElementById("claveAdmin").value = "";
+  document.getElementById("accesoAdmin").classList.add("oculto");
+  document.getElementById("panelAdmin").classList.remove("oculto");
+
+  cargarPanel();
+  mostrarNotificacion("Bienvenido al panel");
+}
+
+function cerrarSesion() {
+  document.getElementById("panelAdmin").classList.add("oculto");
+  mostrarNotificacion("Sesión cerrada");
+}
+
+function volverTienda() {
+  document.getElementById("accesoAdmin").classList.add("oculto");
+  document.getElementById("panelAdmin").classList.add("oculto");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cargarPanel() {
+  document.getElementById("adminNombre").value = negocio.nombre;
+  document.getElementById("adminWhatsApp").value = negocio.whatsapp;
+  mostrarListaAdmin();
+}
+
+function guardarNegocio() {
+  const nombre = document.getElementById("adminNombre").value.trim();
+  const whatsapp = document.getElementById("adminWhatsApp").value.trim();
+
+  if (!nombre || !whatsapp) {
+    mostrarNotificacion("Completa todos los datos");
+    return;
+  }
+
+  negocio.nombre = nombre;
+  negocio.whatsapp = whatsapp.replace(/\D/g, "");
+
+  if (guardarDatos()) {
+    mostrarNegocio();
+    mostrarNotificacion("Datos del negocio guardados");
+  }
+}
+
+function abrirFormularioProducto(id = null) {
+  const producto = id === null
+    ? null
+    : productos.find(p => Number(p.id) === Number(id));
+
+  if (id !== null && !producto) return;
+
+  const nombre = producto ? producto.nombre : "";
+  const descripcion = producto ? producto.descripcion : "";
+  const precio = producto ? producto.precio : "";
+
+  const contenido = `
+    <label>Nombre del producto</label>
+    <input id="formNombre" maxlength="70"
+      placeholder="Ej. Gaseosa personal"
+      value="${escaparHTML(nombre)}">
+
+    <label>Descripción</label>
+    <textarea id="formDescripcion" rows="3"
+      placeholder="Describe el producto">${escaparHTML(descripcion)}</textarea>
+
+    <label>Precio (S/)</label>
+    <input id="formPrecio" type="number"
+      min="0.01" step="0.01"
+      placeholder="12.50"
+      value="${escaparHTML(precio)}">
+  `;
+
+  const acciones = `
+    <button class="boton-secundario" onclick="cerrarModal()">
+      Cancelar
+    </button>
+    <button class="boton-principal" onclick="guardarProducto(${id === null ? "null" : Number(id)})">
+      ${producto ? "Guardar cambios" : "Agregar producto"}
+    </button>
+  `;
+
+  abrirModal(producto ? "Editar producto" : "Nuevo producto",
+    contenido, acciones);
+}
+
+function guardarProducto(id) {
+  const nombre = document.getElementById("formNombre").value.trim();
+  const descripcion = document.getElementById("formDescripcion").value.trim();
+  const precio = Number(document.getElementById("formPrecio").value);
+
+  if (!nombre) {
+    mostrarNotificacion("Escribe el nombre del producto");
+    return;
+  }
+
+  if (!Number.isFinite(precio) || precio <= 0) {
+    mostrarNotificacion("Ingresa un precio válido");
+    return;
+  }
+
+  if (id === null) {
+    productos.push({
+      id: Date.now(),
+      nombre,
+      descripcion,
+      precio,
+      disponible: true
+    });
+  } else {
+    const producto = productos.find(p => Number(p.id) === Number(id));
+    if (!producto) return;
+
+    producto.nombre = nombre;
+    producto.descripcion = descripcion;
+    producto.precio = precio;
+  }
+
+  if (!guardarDatos()) return;
+
+  cerrarModal();
+  mostrarProductos();
+  mostrarListaAdmin();
+  mostrarNotificacion(id === null
+    ? "Producto agregado correctamente"
+    : "Producto actualizado");
+}
+
+function editarProducto(id) {
+  abrirFormularioProducto(id);
+}
+
+function eliminarProducto(id) {
+  const producto = productos.find(p => Number(p.id) === Number(id));
+  if (!producto) return;
+
+  const contenido = `
+    <p>¿Seguro que deseas eliminar
+    <strong>${escaparHTML(producto.nombre)}</strong>?</p>
+    <p style="color:var(--gris);font-size:13px">
+      Esta acción no se puede deshacer desde la tienda.
+    </p>
+  `;
+
+  const acciones = `
+    <button class="boton-secundario" onclick="cerrarModal()">
+      Cancelar
+    </button>
+    <button class="boton-principal"
+      style="background:var(--rojo)"
+      onclick="confirmarEliminar(${Number(id)})">
+      Eliminar
+    </button>
+  `;
+
+  abrirModal("Eliminar producto", contenido, acciones);
+}
+
+function confirmarEliminar(id) {
+  const anterior = [...productos];
+
+  productos = productos.filter(p => Number(p.id) !== Number(id));
+
+  if (!guardarDatos()) {
+    productos = anterior;
+    return;
+  }
+
+  carrito = carrito.filter(p => Number(p.id) !== Number(id));
+
+  cerrarModal();
+  mostrarProductos();
+  mostrarListaAdmin();
+  actualizarCarrito();
+  mostrarNotificacion("Producto eliminado");
+}
+
+function mostrarListaAdmin() {
+  const lista = document.getElementById("listaAdmin");
+
+  if (!productos.length) {
+    lista.innerHTML = "<p>Aún no tienes productos registrados.</p>";
+    return;
+  }
+
+  lista.innerHTML = productos.map(p => `
+    <div class="caja">
+      <strong>${escaparHTML(p.nombre)}</strong>
+      <p>${escaparHTML(p.descripcion || "")}</p>
+      <div class="precio">S/ ${Number(p.precio).toFixed(2)}</div>
+      <button class="boton-secundario"
+        onclick="editarProducto(${Number(p.id)})">
+        Editar
+      </button>
+      <button class="boton-secundario"
+        onclick="eliminarProducto(${Number(p.id)})">
+        Eliminar
+      </button>
+    </div>
+  `).join("");
+}
+
+function abrirModal(titulo, contenido, acciones) {
+  document.getElementById("modalTitulo").textContent = titulo;
+  document.getElementById("modalContenido").innerHTML = contenido;
+  document.getElementById("modalAcciones").innerHTML = acciones;
+
+  document.getElementById("modalPersonalizado")
+    .classList.remove("oculto");
+}
+
+function cerrarModal() {
+  document.getElementById("modalPersonalizado")
+    .classList.add("oculto");
+}
+
+function mostrarNotificacion(mensaje) {
+  const aviso = document.getElementById("notificacion");
+
+  aviso.textContent = mensaje;
+  aviso.classList.add("visible");
+
+  clearTimeout(window.pfTemporizador);
+
+  window.pfTemporizador = setTimeout(() => {
+    aviso.classList.remove("visible");
+  }, 2500);
+}
+
+document.getElementById("modalPersonalizado")
+  .addEventListener("click", function(evento) {
+    if (evento.target === this) {
+      cerrarModal();
+    }
+  });
+
+// Cargar los datos al iniciar la página.
+cargarDatos();
+
+</script>
+</body>
+</html>
